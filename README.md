@@ -10,10 +10,20 @@ talks about -- a CPI, a miss rate, a speedup -- move.
 
 ## Quick start
 
-Open [the browser index](index.html) for chapter navigation and links to every example's guide,
-SystemVerilog sources and VHDL sources. The index works without JavaScript and can be opened locally.
-Its editable content lives in `data/index.json`; after changing it, regenerate with
-`node scripts/render-index.mjs` and verify with `node scripts/render-index.mjs --check` (Node.js 22+).
+Run `node scripts/serve.mjs` from this checkout and open
+`http://127.0.0.1:4182/` to use the [browser reader](index.html). The reader displays Markdown guides
+and highlights SystemVerilog and VHDL sources and testbenches in place. Browse by chapter, filter by
+example or filename, and use the related links to move between an example's guide and source files.
+
+For **Show original**, put your local PDFs in the ignored `textbooks/` directory or link it to the
+`learning/textbooks/ComputerArchitecture/` directory in the umbrella checkout. Use the filenames
+in the [PDF catalog](data/textbooks.json). The edition picker lists the files found. The PDF opens at
+the mapped example topic or chapter, and you can change editions without leaving your place in
+the guide. See the [PDF mapping notes](docs/textbook-pdfs.md) for edition and scan details.
+
+Reader content lives in `data/index.json` and `data/reader-ui.json`. After editing the page
+template or its wording, run `node scripts/render-index.mjs` and
+`node scripts/render-index.mjs --check` (Node.js 22+).
 
 Requires Python 3, [Icarus Verilog](https://github.com/steveicarus/iverilog) 12 (SystemVerilog), [GHDL](https://github.com/ghdl/ghdl) 4.x (VHDL),
 and optionally [Verilator](https://www.veripool.org/verilator/) 5 (lint). On Ubuntu 24.04:

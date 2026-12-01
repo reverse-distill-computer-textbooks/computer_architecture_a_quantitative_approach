@@ -5,3 +5,4 @@ build/
 *.o
 work-obj*.cf
 __pycache__/
+/textbooks/

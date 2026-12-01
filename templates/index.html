@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <title>{{title}}</title>
+  <link rel="stylesheet" href="assets/reader.css">
+  <script defer src="assets/vendor/marked.js"></script>
+  <script defer src="assets/vendor/prism-core.min.js" data-manual></script>
+  <script defer src="assets/vendor/prism-verilog.min.js"></script>
+  <script defer src="assets/vendor/prism-vhdl.min.js"></script>
+  <script defer src="assets/textbook.js"></script>
+  <script defer src="assets/reader.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">{{skip}}</a>
+  <div class="workspace" data-file-message="{{fileMessage}}" data-load-message="{{loadMessage}}">
+    <header class="topbar">
+      <a class="brand" href="#README.md"><span class="brand-mark" aria-hidden="true"></span>{{brand}}</a>
+      <span class="topbar-caption">{{caption}}</span>
+      <div class="topbar-actions">
+        <button class="menu-toggle" type="button" aria-controls="library" aria-expanded="true" hidden><span class="show-label"></span><span class="hide-label"></span></button>
+        <button id="toggle-textbook" type="button" aria-controls="textbook" aria-expanded="false" hidden><span class="show-label"></span><span class="hide-label"></span></button>
+      </div>
+    </header>
+    <aside class="library" id="library">
+      <label for="find">{{filter}}</label>
+      <input id="find" type="search" placeholder="{{searchPlaceholder}}" autocomplete="off">
+      <nav id="navigation" aria-label="{{library}}"></nav>
+    </aside>
+    <main id="content" tabindex="-1">
+      <div class="notes-pane" id="notes-pane">
+        <div class="document-bar">
+          <p id="location" class="document-location"></p>
+          <div class="actions">
+            <button id="copy" type="button" hidden>Copy code</button>
+          </div>
+        </div>
+        <nav id="languages" class="languages" aria-label="{{related}}" hidden></nav>
+        <div class="reading-layout">
+          <article id="document" class="document" aria-label="{{selected}}"></article>
+          <nav id="outline" class="outline" aria-label="{{outline}}" hidden></nav>
+        </div>
+        <p id="status" class="status" role="status"></p>
+        <a id="reader-fallback" href="README.md" hidden>{{fallback}}</a>
+        <noscript>
+          <h1>{{title}}</h1>
+          <p>{{noScript}}</p>
+          {{fallbackLinks}}
+        </noscript>
+      </div>
+      <section id="textbook" class="textbook" hidden>
+        <div class="textbook-toolbar">
+          <select id="edition"></select>
+          <button id="previous-page" type="button" disabled></button>
+          <output id="page-number"></output>
+          <button id="next-page" type="button" disabled></button>
+        </div>
+        <div id="textbook-viewport" class="textbook-viewport" tabindex="0">
+          <p id="textbook-status" role="status" hidden></p>
+          <div id="textbook-sheet"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
