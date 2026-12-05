@@ -2,8 +2,19 @@ import { readFile, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 const data = JSON.parse(await readFile(new URL('data/index.json', root), 'utf8'));
+const exam = JSON.parse(await readFile(new URL('data/exam-prep.json', root), 'utf8'));
 const escape = value => String(value).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const link = (path, label) => `<a href="${escape(path)}">${escape(label)}</a>`;
+const examCard = ({ path }) => {
+  const card = exam.cards[path];
+  if (!card) throw new Error(`Missing practice problem for ${path}`);
+  return `<details class="practice"><summary>${escape(data.labels.exam)}</summary>
+        <p><strong>Review:</strong> ${escape(card.concept)}</p>
+        <p><strong>Problem:</strong> ${escape(card.prompt)}</p>
+        <details><summary>Show solution</summary><p>${escape(card.solution)}</p></details>
+        <p>${link(card.lab, 'Related lab or model')}</p>
+      </details>`;
+};
 const html = `<!doctype html>
 <html lang="en">
 <head>
@@ -28,6 +39,8 @@ const html = `<!doctype html>
     .eyebrow { color: var(--muted); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
     nav ul, .resources { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; padding: 0; list-style: none; }
     section { padding-block: 2rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .practice { margin-block: 1rem; border-left: .25rem solid var(--link); background: #fff; padding: .7rem 1rem; border-radius: .3rem; }
+    .practice summary { cursor: pointer; font-weight: 650; }
     .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
     article { height: 100%; padding: 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: #fff; }
     article p { margin: .5rem 0; }
@@ -47,6 +60,7 @@ const html = `<!doctype html>
     <p>${escape(data.description)}</p>
     <nav aria-label="${escape(data.labels.navigation)}"><ul>
       <li>${link('#start', data.start.title)}</li>
+      <li>${link('#exam-prep', 'Exam prep')}</li>
       ${data.groups.map(group => `<li>${link('#' + group.path, group.title)}</li>`).join('\n      ')}
     </ul></nav>
   </header>
@@ -58,10 +72,17 @@ const html = `<!doctype html>
       <ul class="resources">${data.resources.map(item => `<li>${link(item.path, item.title)}</li>`).join('')}</ul>
       <p>${escape(data.scope)}</p>
     </section>
+    <section id="exam-prep" aria-labelledby="exam-prep-title">
+      <h2 id="exam-prep-title">Quantitative exam prep</h2>
+      <p>${escape(exam.intro)}</p>
+      <p>${link('review/quantitative/README.md', 'Run the matching Python and Rust calculations')} · ${link(exam.reference, 'Publisher’s seventh-edition contents')}</p>
+      <ul class="resources">${data.groups.map(group => `<li>${link('#' + group.path + '-title', group.title.split(' · ')[0])}</li>`).join('')}</ul>
+    </section>
     ${data.groups.map(group => `<section id="${escape(group.path)}" aria-labelledby="${escape(group.path)}-title">
       <h2 id="${escape(group.path)}-title">${escape(group.title)}</h2>
-      <p>${link(group.path + '/README.md', data.labels.chapter)}</p>
+      <p>${link(group.guide ?? group.path + '/README.md', data.labels.chapter)}</p>
       ${group.note ? `<p>${escape(group.note)}</p>` : ''}
+      ${examCard(group)}
       ${group.examples.length ? `<ul class="examples">${group.examples.map(example => `<li><article>
         <h3>${link(example.path + '/README.md', example.title)}</h3>
         <p>${escape(example.description)}</p>

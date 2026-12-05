@@ -8,6 +8,10 @@ write-up (background, design, verification, exercises).
 The goal is a book you can run: change a parameter, rerun the testbench, and watch the quantity the chapter
 talks about -- a CPI, a miss rate, a speedup -- move.
 
+## Quantitative exam prep
+
+Start with [the reader’s exam-prep section](https://reverse-distill-computer-textbooks.github.io/computer_architecture_a_quantitative_approach/#exam-prep). It adds original worked problems for all seven chapters and six represented appendices, with solutions hidden until you ask to see them. The [paired Python and Rust calculators](review/quantitative/README.md) reproduce the worked answers without an HDL simulator. All 38 original RTL labs remain in place.
+
 ## Quick start
 
 Open [the browser index](index.html) for chapter navigation and links to every example's guide,

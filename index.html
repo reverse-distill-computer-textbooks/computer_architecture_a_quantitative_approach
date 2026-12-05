@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse 38 original hardware examples accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.">
+  <meta name="description" content="Browse 38 original hardware examples and a quantitative exam-prep layer accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.">
   <title>Computer Architecture: A Quantitative Approach</title>
   <style>
     :root { color-scheme: light; --ink: #202b36; --muted: #4e5e6b; --paper: #f7f6f1; --line: #cbd3d6; --link: #16536b; }
@@ -22,6 +22,8 @@
     .eyebrow { color: var(--muted); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; }
     nav ul, .resources { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; padding: 0; list-style: none; }
     section { padding-block: 2rem; border-bottom: 1px solid var(--line); scroll-margin-top: 1rem; }
+    .practice { margin-block: 1rem; border-left: .25rem solid var(--link); background: #fff; padding: .7rem 1rem; border-radius: .3rem; }
+    .practice summary { cursor: pointer; font-weight: 650; }
     .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 1rem; padding: 0; list-style: none; }
     article { height: 100%; padding: 1.2rem; border: 1px solid var(--line); border-radius: .5rem; background: #fff; }
     article p { margin: .5rem 0; }
@@ -38,9 +40,10 @@
   <header>
     <p class="eyebrow">Hardware examples · SystemVerilog + VHDL</p>
     <h1>Computer Architecture: A Quantitative Approach</h1>
-    <p>Browse 38 original hardware examples accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.</p>
+    <p>Browse 38 original hardware examples and a quantitative exam-prep layer accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.</p>
     <nav aria-label="Chapters and appendices"><ul>
       <li><a href="#start">Start here</a></li>
+      <li><a href="#exam-prep">Exam prep</a></li>
       <li><a href="#ch01_fundamentals">Chapter 1 · Fundamentals of Quantitative Design and Analysis</a></li>
       <li><a href="#ch02_memory_hierarchy">Chapter 2 · Memory Hierarchy Design (with Appendix B)</a></li>
       <li><a href="#ch03_ilp">Chapter 3 · Instruction-Level Parallelism and Its Exploitation</a></li>
@@ -48,6 +51,7 @@
       <li><a href="#ch05_tlp">Chapter 5 · Thread-Level Parallelism</a></li>
       <li><a href="#ch06_wsc">Chapter 6 · Warehouse-Scale Computers</a></li>
       <li><a href="#ch07_dsa">Chapter 7 · Domain-Specific Architectures</a></li>
+      <li><a href="#appA_isa">Appendix A · Instruction Set Principles</a></li>
       <li><a href="#appC_pipelining">Appendix C · Pipelining: Basic and Intermediate Concepts</a></li>
       <li><a href="#appD_storage">Appendix D · Storage Systems</a></li>
       <li><a href="#appF_interconnect">Appendix F · Interconnection Networks</a></li>
@@ -67,10 +71,22 @@ make test-vhdl               # VHDL only</code></pre>
       <ul class="resources"><li><a href="README.md">Repository guide</a></li><li><a href="docs/editions.md">Edition comparison and topic crosswalk</a></li><li><a href="docs/roadmap.md">Coverage and planned work</a></li><li><a href="ch01_fundamentals/python/README.md">Quantitative fundamentals models</a></li><li><a href="ch04_dlp/python/README.md">Roofline and loop dependence models</a></li><li><a href="ch06_wsc/README.md">Warehouse-scale models</a></li><li><a href="appA_isa/python/README.md">ISA class traffic models</a></li><li><a href="appD_storage/python/README.md">I/O queueing and reliability models</a></li><li><a href="LICENSE">Repository license</a></li></ul>
       <p>Examples are organized by topic: main chapter numbers follow the sixth and seventh editions, and appendix letters follow the fifth. Use the edition guide and each example’s references to locate the material in your own edition. Coverage is selective; this index does not certify simulation results.</p>
     </section>
+    <section id="exam-prep" aria-labelledby="exam-prep-title">
+      <h2 id="exam-prep-title">Quantitative exam prep</h2>
+      <p>An independent exam-prep layer for all seven chapters and the represented appendices. Try each problem before opening the solution. Values are teaching inputs, not measured hardware results.</p>
+      <p><a href="review/quantitative/README.md">Run the matching Python and Rust calculations</a> · <a href="https://shop.elsevier.com/books/computer-architecture/hennessy/978-0-443-15406-5">Publisher’s seventh-edition contents</a></p>
+      <ul class="resources"><li><a href="#ch01_fundamentals-title">Chapter 1</a></li><li><a href="#ch02_memory_hierarchy-title">Chapter 2</a></li><li><a href="#ch03_ilp-title">Chapter 3</a></li><li><a href="#ch04_dlp-title">Chapter 4</a></li><li><a href="#ch05_tlp-title">Chapter 5</a></li><li><a href="#ch06_wsc-title">Chapter 6</a></li><li><a href="#ch07_dsa-title">Chapter 7</a></li><li><a href="#appA_isa-title">Appendix A</a></li><li><a href="#appC_pipelining-title">Appendix C</a></li><li><a href="#appD_storage-title">Appendix D</a></li><li><a href="#appF_interconnect-title">Appendix F</a></li><li><a href="#appH_vliw-title">Appendix H</a></li><li><a href="#appJ_arithmetic-title">Appendix J</a></li></ul>
+    </section>
     <section id="ch01_fundamentals" aria-labelledby="ch01_fundamentals-title">
       <h2 id="ch01_fundamentals-title">Chapter 1 · Fundamentals of Quantitative Design and Analysis</h2>
       <p><a href="ch01_fundamentals/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Put each design on the same workload and unit. Time = instruction count × CPI × cycle time; compare total time and energy rather than GHz or IPC alone.</p>
+        <p><strong>Problem:</strong> A kernel uses 40% of baseline runtime. A new unit accelerates the kernel by 4× but adds 0.05 baseline-time units of setup. Is 2× overall feasible?</p>
+        <details><summary>Show solution</summary><p>New time = (1−0.40) + 0.40/4 + 0.05 = 0.75; speedup = 1.333×. Even an infinitely fast unit leaves 0.65 time with setup, so 2× is impossible under these assumptions.</p></details>
+        <p><a href="ch01_fundamentals/amdahl_speedup/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="ch01_fundamentals/cpi_power_counters/README.md">CPI and Switching-Energy Counters</a></h3>
         <p>instruction and stall classes, CPI, switching activity and energy</p>
@@ -86,6 +102,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="ch02_memory_hierarchy-title">Chapter 2 · Memory Hierarchy Design (with Appendix B)</h2>
       <p><a href="ch02_memory_hierarchy/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> For serial lookup, use conditional probabilities: the L2 local miss rate is conditional on an L1 miss. Average latency need not equal exposed pipeline stall time.</p>
+        <p><strong>Problem:</strong> L1 hits take 1 cycle and 5% miss. All L1 misses search L2 for 12 extra cycles; 20% of those pay 100 more cycles. What is average access time?</p>
+        <details><summary>Show solution</summary><p>Global memory miss rate = 0.05 × 0.20 = 1%. AMAT = 1 + 0.05 × (12 + 0.20 × 100) = 2.6 cycles. This model omits overlap, queued requests and writeback.</p></details>
+        <p><a href="ch02_memory_hierarchy/nonblocking_cache/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="ch02_memory_hierarchy/prime_probe_qos/README.md">Prime+Probe and Way Partitioning</a></h3>
         <p>shared-cache replacement channel and two-domain isolation</p>
@@ -136,6 +158,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="ch03_ilp-title">Chapter 3 · Instruction-Level Parallelism and Its Exploitation</h2>
       <p><a href="ch03_ilp/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> A dependency chain gives a lower bound independently of issue width. Dynamic scheduling can hide some stalls without removing true data dependences. Retirement order and execution order are separate.</p>
+        <p><strong>Problem:</strong> An ideal scalar baseline spends 1 cycle per instruction. One in five instructions branches, 10% of branches mispredict, and each misprediction adds 12 cycles. How much does halving the miss rate help?</p>
+        <details><summary>Show solution</summary><p>Baseline CPI = 1 + 0.20 × 0.10 × 12 = 1.24; new CPI = 1.12. The speedup at fixed frequency and instruction count is 1.24/1.12 ≈ 1.107×. The additional cost is per retired instruction, not per branch.</p></details>
+        <p><a href="ch03_ilp/branch_predictor/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="ch03_ilp/tournament_btb_ras/README.md">Tournament Predictor, BTB and Return Stack</a></h3>
         <p>local and global history selection, direct-mapped targets and four nested returns</p>
@@ -171,6 +199,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="ch04_dlp-title">Chapter 4 · Data-Level Parallelism in Vector, SIMD and GPU Architectures</h2>
       <p><a href="ch04_dlp/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Bandwidth × operational intensity and peak compute rate are independent Roofline ceilings. Use bytes measured or modeled at the same boundary as the bandwidth.</p>
+        <p><strong>Problem:</strong> A device peaks at 800 GFLOP/s and has 100 GB/s at DRAM. A kernel performs 3 FLOPs per DRAM byte. What is its ceiling? What intensity reaches the compute roof?</p>
+        <details><summary>Show solution</summary><p>The bandwidth roof is 100 × 3 = 300 GFLOP/s, below peak. The intersection is 800/100 = 8 FLOPs/byte. Raising intensity trades added reuse against feasibility and overhead; this is not a speed prediction.</p></details>
+        <p><a href="ch04_dlp/vector_chaining/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="ch04_dlp/simd_alu/README.md">Packed-Subword SIMD ALU</a></h3>
         <p>packed-subword SIMD ALU: lane-isolated adder, saturation, PMADD, PSAD; kernels with 4-8x fewer instructions</p>
@@ -196,6 +230,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="ch05_tlp-title">Chapter 5 · Thread-Level Parallelism</h2>
       <p><a href="ch05_tlp/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Coherence concerns ordering for each location and which agents have copies; a memory consistency model constrains ordering across locations. Shared-line contention and synchronization limit scaling.</p>
+        <p><strong>Problem:</strong> An operation is 90% parallelizable. On 8 workers a lock adds 0.025 baseline-time units that cannot overlap. Find speedup and parallel efficiency.</p>
+        <details><summary>Show solution</summary><p>Normalized time = 0.10 + 0.90/8 + 0.025 = 0.2375. Speedup ≈ 4.211× and parallel efficiency ≈ 52.6%. Distinguish fixed serial work from overhead that could change with worker count.</p></details>
+        <p><a href="ch05_tlp/directory_msi/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="ch05_tlp/directory_msi/README.md">Directory-Based MSI Cache Coherence</a></h3>
         <p>directory MSI protocol: sharer bit vectors, point-to-point messages, 2- and 4-hop transactions, message counts</p>
@@ -216,22 +256,52 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="ch06_wsc-title">Chapter 6 · Warehouse-Scale Computers</h2>
       <p><a href="ch06_wsc/README.md">Read the chapter guide</a></p>
       <p>This chapter has no RTL examples. Its guide discusses system-level modelling; a Python companion is planned.</p>
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Throughput, energy and tail latency answer different questions. A fan-out service often waits for its slowest shard, so rare per-shard delays can be common end to end.</p>
+        <p><strong>Problem:</strong> Twenty independent shards each meet a deadline 99% of the time. A request needs all twenty. How often does the request meet its deadline?</p>
+        <details><summary>Show solution</summary><p>P(all finish) = 0.99^20 ≈ 81.79%, or about 18.21% missed. Independence is a modeling assumption; shared load and failure domains can invalidate the product.</p></details>
+        <p><a href="ch06_wsc/README.md">Related lab or model</a></p>
+      </details>
 
     </section>
 <section id="ch07_dsa" aria-labelledby="ch07_dsa-title">
       <h2 id="ch07_dsa-title">Chapter 7 · Domain-Specific Architectures</h2>
       <p><a href="ch07_dsa/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> End-to-end acceleration includes host transfer, launch, and preprocessing. A systolic array improves local reuse but fill, drain and tile shapes can keep some processing elements idle.</p>
+        <p><strong>Problem:</strong> CPU time is 10 ms. A candidate replaces 8 ms of computation with a kernel 20× as fast plus 1.2 ms of non-overlapped data transfer. What is speedup?</p>
+        <details><summary>Show solution</summary><p>Remaining host work is 2 ms and accelerated work is 0.4 ms; adding transfer gives 3.6 ms. Speedup ≈ 2.778×, not 20×. Existing loop batching might amortize transfer, but that needs a revised model.</p></details>
+        <p><a href="ch07_dsa/systolic_array/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="ch07_dsa/systolic_array/README.md">Systolic Matrix-Multiply Unit (TPU-style)</a></h3>
         <p>weight-stationary int8 matrix unit with skew/de-skew, as in the TPU</p>
         <ul class="resources"><li><a href="ch07_dsa/systolic_array/sv/systolic_array.sv">SystemVerilog · systolic_array.sv</a></li><li><a href="ch07_dsa/systolic_array/sv/tb_systolic_array.sv">SystemVerilog · tb_systolic_array.sv</a></li><li><a href="ch07_dsa/systolic_array/vhdl/systolic_array.vhd">VHDL · systolic_array.vhd</a></li><li><a href="ch07_dsa/systolic_array/vhdl/tb_systolic_array.vhd">VHDL · tb_systolic_array.vhd</a></li></ul>
       </article></li></ul>
     </section>
+<section id="appA_isa" aria-labelledby="appA_isa-title">
+      <h2 id="appA_isa-title">Appendix A · Instruction Set Principles</h2>
+      <p><a href="appA_isa/python/README.md">Read the chapter guide</a></p>
+      <p>Companion software models; no RTL examples in this group.</p>
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Instruction encodings and operations are contracts visible to software. Compare total bytes fetched or execution time for equivalent work, not bytes per instruction in isolation.</p>
+        <p><strong>Problem:</strong> ISA A needs 20 instructions at 4 bytes each; ISA B needs 30 instructions at 2 bytes each. Which uses less code space, and what can&#39;t you conclude?</p>
+        <details><summary>Show solution</summary><p>A encodes 80 bytes and B encodes 60 bytes, so B takes 25% less code space here. Neither instruction count nor code size alone determines runtime: CPI, clock frequency and instruction-fetch behavior still matter.</p></details>
+        <p><a href="appA_isa/python/README.md">Related lab or model</a></p>
+      </details>
+
+    </section>
 <section id="appC_pipelining" aria-labelledby="appC_pipelining-title">
       <h2 id="appC_pipelining-title">Appendix C · Pipelining: Basic and Intermediate Concepts</h2>
       <p><a href="appC_pipelining/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Forwarding shortens some dependency paths; it cannot deliver a value before its producing stage. A flush discards wrong-path work; a bubble reserves a cycle without committing a useful instruction.</p>
+        <p><strong>Problem:</strong> A five-stage pipeline retires 40 instructions from an initially empty pipe, with 5 distinct one-cycle stalls and 2 distinct two-cycle flush penalties. What are total cycles and CPI?</p>
+        <details><summary>Show solution</summary><p>Ideal fill/drain cost is four cycles. Add the non-overlapping penalties: 40 + 4 + 5 + 4 = 53 cycles. CPI = 53/40 = 1.325; do not add penalties twice if events overlap.</p></details>
+        <p><a href="appC_pipelining/rv32i_pipeline5/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="appC_pipelining/mips_pipeline5/README.md">The Five-Stage Pipeline for DLX and MIPS64 (branches resolved in ID)</a></h3>
         <p>DLX / MIPS32 (XLEN=32) and MIPS64 (XLEN=64) (branches resolved in ID, 1-cycle penalty)</p>
@@ -247,6 +317,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="appD_storage-title">Appendix D · Storage Systems</h2>
       <p><a href="appD_storage/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Logical capacity ignores parity or mirroring overhead; resilience depends on the failure model. I/O latency under load can be dominated by queuing rather than a device’s unloaded service time.</p>
+        <p><strong>Problem:</strong> What usable capacity does a five-drive single-parity stripe provide if each drive has 2 TB? What happens on a second simultaneous whole-drive failure?</p>
+        <details><summary>Show solution</summary><p>One drive-equivalent is parity, so 8 TB is usable before other overhead. A second unavailable drive can make reconstruction impossible, because one parity equation cannot recover two missing blocks in a stripe.</p></details>
+        <p><a href="appD_storage/raid5_parity/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="appD_storage/hamming_secded/README.md">SECDED (72,64) Error-Correcting Code</a></h3>
         <p>(72,64) single-error-correct / double-error-detect code, as on ECC DIMMs</p>
@@ -262,6 +338,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="appF_interconnect-title">Appendix F · Interconnection Networks</h2>
       <p><a href="appF_interconnect/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Zero-load latency adds per-hop stages and packet serialization. Near saturation, bottleneck links, arbitration and backpressure dominate. Virtual channels change queueing and dependencies but not physical bandwidth.</p>
+        <p><strong>Problem:</strong> Use the lab’s unloaded mesh formula 2(h+1)+L−1 cycles for h hops and L flits. Compare 3 hops and 8 flits to 4 hops and 8 flits.</p>
+        <details><summary>Show solution</summary><p>The baseline is 2(3+1)+8−1 = 15 cycles; one extra hop gives 17 cycles. Only two cycles change here because the path length changed but packet serialization did not.</p></details>
+        <p><a href="appF_interconnect/mesh_router/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="appF_interconnect/mesh_router/README.md">Wormhole Mesh Router and 2-D Mesh Network</a></h3>
         <p>wormhole mesh router + 2-D mesh: XY routing, credit flow control, round-robin allocation, credit-loop sizing</p>
@@ -287,6 +369,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="appH_vliw-title">Appendix H · Hardware and Software for VLIW and EPIC</h2>
       <p><a href="appH_vliw/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Compiler scheduling relies on known execution latencies and functional-unit slots. A wider bundle does not guarantee higher IPC: dependencies and limited operation classes constrain scheduling.</p>
+        <p><strong>Problem:</strong> A 4-slot machine issues 22 useful operations across 8 executed cycles. What is useful IPC and average slot utilization?</p>
+        <details><summary>Show solution</summary><p>Useful IPC = 22/8 = 2.75, and active-slot fraction = 22/(4 × 8) = 68.75%. Report whether empty bundles, pipeline warm-up and stalls are counted in cycles.</p></details>
+        <p><a href="appH_vliw/vliw4/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="appH_vliw/vliw4/README.md">A 4-Slot VLIW Core with an Exposed Pipeline</a></h3>
         <p>4-slot bundles, exposed latencies, no interlocks; one DAXPY kernel scheduled three ways (IPC 1.01 / 1.77 / 1.94)</p>
@@ -297,6 +385,12 @@ make test-vhdl               # VHDL only</code></pre>
       <h2 id="appJ_arithmetic-title">Appendix J · Computer Arithmetic</h2>
       <p><a href="appJ_arithmetic/README.md">Read the chapter guide</a></p>
 
+      <details class="practice"><summary>Practice problem and solution</summary>
+        <p><strong>Review:</strong> Separate representational range from carry/borrow and signed overflow. Long carry chains can be replaced by lookahead, carry select, or carry-save partial reduction depending on the workload.</p>
+        <p><strong>Problem:</strong> Add 0x7f and 0x01 in 8 bits. Give the result bits, carry-out and signed overflow.</p>
+        <details><summary>Show solution</summary><p>Result bits are 0x80, carry-out is 0 and signed overflow is 1: two nonnegative inputs yielded a negative sign. The exact signed sum 128 is outside [−128, 127].</p></details>
+        <p><a href="appJ_arithmetic/carry_lookahead_adder/README.md">Related lab or model</a></p>
+      </details>
       <ul class="examples"><li><article>
         <h3><a href="appJ_arithmetic/csa_wallace_skip_select/README.md">Carry-Skip, Carry-Select and Carry-Save Arithmetic</a></h3>
         <p>16-bit adders and 8-bit carry-save multiplier</p>

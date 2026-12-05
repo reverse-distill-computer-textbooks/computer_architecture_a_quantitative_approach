@@ -5,3 +5,5 @@ build/
 *.o
 work-obj*.cf
 __pycache__/
+
+/review/quantitative/rust/target/
