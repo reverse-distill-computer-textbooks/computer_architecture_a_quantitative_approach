@@ -1,6 +1,6 @@
 # Cache miss classification and replacement policies
 
-**Topic:** cache misses and replacement · **Reference:** Hennessy and Patterson, *Computer Architecture: A Quantitative Approach*, 6th edition (2017), Appendix B §B.3. The models are original teaching examples; they do not reproduce textbook figures or prose.
+**Topic:** cache misses and replacement Â· **Reference:** Hennessy and Patterson, *Computer Architecture: A Quantitative Approach*, 6th edition (2017), Appendix B Â§B.3. The models are original teaching examples; they do not reproduce textbook figures or prose.
 
 A reference to a previously unseen block is compulsory. For a seen block, the evaluator compares the access with a fully associative LRU shadow of the same total capacity: a shadow miss is classified as capacity, and a shadow hit as conflict. For non-LRU policies the latter category also includes replacement-policy misses, so it is labelled **conflict/policy** rather than attributing every such miss solely to mapping.
 
