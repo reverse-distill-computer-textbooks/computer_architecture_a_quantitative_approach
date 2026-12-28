@@ -1,11 +1,12 @@
 {
   "title": "Computer Architecture: A Quantitative Approach",
   "eyebrow": "Hardware examples · SystemVerilog + VHDL",
-  "description": "Browse 75 original hardware examples accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.",
+  "description": "Browse 75 original hardware examples and a quantitative exam-prep layer accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.",
   "labels": {
     "skip": "Skip to content",
     "navigation": "Chapters and appendices",
-    "chapter": "Read the chapter guide"
+    "chapter": "Read the chapter guide",
+    "exam": "Practice problem and solution"
   },
   "start": {
     "title": "Start here",
@@ -22,6 +23,10 @@
     {
       "path": "README.md",
       "title": "Repository guide"
+    },
+    {
+      "path": "review/quantitative/README.md",
+      "title": "Quantitative exam prep"
     },
     {
       "path": "docs/editions.md",

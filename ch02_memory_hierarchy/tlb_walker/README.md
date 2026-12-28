@@ -40,7 +40,7 @@ TLB reach = entries x page size            (4 entries x 4 KB = 16 KB here)
 ```mermaid
 stateDiagram-v2
     [*] --> IDLE
-    IDLE --> IDLE: TLB hit (answered this cycle; protection fault flagged if write to W=0)
+    IDLE --> IDLE: TLB hit (answered this cycle, protection fault flagged if write to W=0)
     IDLE --> WALK: TLB miss (walk starts)
     WALK --> IDLE: PTE valid -> entry installed, request replays as a hit
     WALK --> FAULT: PTE invalid

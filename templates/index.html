@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="{{description}}">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'; font-src 'self' blob:; base-uri 'none'; form-action 'none'">
   <title>{{title}}</title>
   <link rel="stylesheet" href="assets/reader.css">
   <script defer src="assets/vendor/marked.js"></script>
@@ -23,6 +23,7 @@
       <div class="topbar-actions">
         <button class="menu-toggle" type="button" aria-controls="library" aria-expanded="true" hidden><span class="show-label"></span><span class="hide-label"></span></button>
         <button id="toggle-textbook" type="button" aria-controls="textbook" aria-expanded="false" hidden><span class="show-label"></span><span class="hide-label"></span></button>
+        <button id="toggle-browse" type="button" hidden><span class="show-label"></span><span class="hide-label"></span></button>
       </div>
     </header>
     <aside class="library" id="library">
@@ -30,7 +31,7 @@
       <input id="find" type="search" placeholder="{{searchPlaceholder}}" autocomplete="off">
       <nav id="navigation" aria-label="{{library}}"></nav>
     </aside>
-    <main id="content" tabindex="-1">
+    <main id="content" tabindex="-1" class="layout">
       <div class="notes-pane" id="notes-pane">
         <div class="document-bar">
           <p id="location" class="document-location"></p>
@@ -41,7 +42,6 @@
         <nav id="languages" class="languages" aria-label="{{related}}" hidden></nav>
         <div class="reading-layout">
           <article id="document" class="document" aria-label="{{selected}}"></article>
-          <nav id="outline" class="outline" aria-label="{{outline}}" hidden></nav>
         </div>
         <p id="status" class="status" role="status"></p>
         <a id="reader-fallback" href="README.md" hidden>{{fallback}}</a>

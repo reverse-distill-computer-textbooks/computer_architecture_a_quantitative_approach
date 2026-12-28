@@ -6,3 +6,6 @@ build/
 work-obj*.cf
 __pycache__/
 /textbooks/
+
+/review/quantitative/rust/target/
+/textbooks

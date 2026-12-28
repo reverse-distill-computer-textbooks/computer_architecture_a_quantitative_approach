@@ -1,0 +1,84 @@
+{
+  "reference": "https://shop.elsevier.com/books/computer-architecture/hennessy/978-0-443-15406-5",
+  "intro": "An independent exam-prep layer for all seven chapters and the represented appendices. Try each problem before opening the solution. Values are teaching inputs, not measured hardware results.",
+  "cards": {
+    "ch01_fundamentals": {
+      "concept": "Put each design on the same workload and unit. Time = instruction count × CPI × cycle time; compare total time and energy rather than GHz or IPC alone.",
+      "prompt": "A kernel uses 40% of baseline runtime. A new unit accelerates the kernel by 4× but adds 0.05 baseline-time units of setup. Is 2× overall feasible?",
+      "solution": "New time = (1−0.40) + 0.40/4 + 0.05 = 0.75; speedup = 1.333×. Even an infinitely fast unit leaves 0.65 time with setup, so 2× is impossible under these assumptions.",
+      "lab": "ch01_fundamentals/amdahl_speedup/README.md"
+    },
+    "ch02_memory_hierarchy": {
+      "concept": "For serial lookup, use conditional probabilities: the L2 local miss rate is conditional on an L1 miss. Average latency need not equal exposed pipeline stall time.",
+      "prompt": "L1 hits take 1 cycle and 5% miss. All L1 misses search L2 for 12 extra cycles; 20% of those pay 100 more cycles. What is average access time?",
+      "solution": "Global memory miss rate = 0.05 × 0.20 = 1%. AMAT = 1 + 0.05 × (12 + 0.20 × 100) = 2.6 cycles. This model omits overlap, queued requests and writeback.",
+      "lab": "ch02_memory_hierarchy/nonblocking_cache/README.md"
+    },
+    "ch03_ilp": {
+      "concept": "A dependency chain gives a lower bound independently of issue width. Dynamic scheduling can hide some stalls without removing true data dependences. Retirement order and execution order are separate.",
+      "prompt": "An ideal scalar baseline spends 1 cycle per instruction. One in five instructions branches, 10% of branches mispredict, and each misprediction adds 12 cycles. How much does halving the miss rate help?",
+      "solution": "Baseline CPI = 1 + 0.20 × 0.10 × 12 = 1.24; new CPI = 1.12. The speedup at fixed frequency and instruction count is 1.24/1.12 ≈ 1.107×. The additional cost is per retired instruction, not per branch.",
+      "lab": "ch03_ilp/branch_predictor/README.md"
+    },
+    "ch04_dlp": {
+      "concept": "Bandwidth × operational intensity and peak compute rate are independent Roofline ceilings. Use bytes measured or modeled at the same boundary as the bandwidth.",
+      "prompt": "A device peaks at 800 GFLOP/s and has 100 GB/s at DRAM. A kernel performs 3 FLOPs per DRAM byte. What is its ceiling? What intensity reaches the compute roof?",
+      "solution": "The bandwidth roof is 100 × 3 = 300 GFLOP/s, below peak. The intersection is 800/100 = 8 FLOPs/byte. Raising intensity trades added reuse against feasibility and overhead; this is not a speed prediction.",
+      "lab": "ch04_dlp/vector_chaining/README.md"
+    },
+    "ch05_tlp": {
+      "concept": "Coherence concerns ordering for each location and which agents have copies; a memory consistency model constrains ordering across locations. Shared-line contention and synchronization limit scaling.",
+      "prompt": "An operation is 90% parallelizable. On 8 workers a lock adds 0.025 baseline-time units that cannot overlap. Find speedup and parallel efficiency.",
+      "solution": "Normalized time = 0.10 + 0.90/8 + 0.025 = 0.2375. Speedup ≈ 4.211× and parallel efficiency ≈ 52.6%. Distinguish fixed serial work from overhead that could change with worker count.",
+      "lab": "ch05_tlp/directory_msi/README.md"
+    },
+    "ch06_wsc": {
+      "concept": "Throughput, energy and tail latency answer different questions. A fan-out service often waits for its slowest shard, so rare per-shard delays can be common end to end.",
+      "prompt": "Twenty independent shards each meet a deadline 99% of the time. A request needs all twenty. How often does the request meet its deadline?",
+      "solution": "P(all finish) = 0.99^20 ≈ 81.79%, or about 18.21% missed. Independence is a modeling assumption; shared load and failure domains can invalidate the product.",
+      "lab": "ch06_wsc/README.md"
+    },
+    "ch07_dsa": {
+      "concept": "End-to-end acceleration includes host transfer, launch, and preprocessing. A systolic array improves local reuse but fill, drain and tile shapes can keep some processing elements idle.",
+      "prompt": "CPU time is 10 ms. A candidate replaces 8 ms of computation with a kernel 20× as fast plus 1.2 ms of non-overlapped data transfer. What is speedup?",
+      "solution": "Remaining host work is 2 ms and accelerated work is 0.4 ms; adding transfer gives 3.6 ms. Speedup ≈ 2.778×, not 20×. Existing loop batching might amortize transfer, but that needs a revised model.",
+      "lab": "ch07_dsa/systolic_array/README.md"
+    },
+    "appA_isa": {
+      "concept": "Instruction encodings and operations are contracts visible to software. Compare total bytes fetched or execution time for equivalent work, not bytes per instruction in isolation.",
+      "prompt": "ISA A needs 20 instructions at 4 bytes each; ISA B needs 30 instructions at 2 bytes each. Which uses less code space, and what can't you conclude?",
+      "solution": "A encodes 80 bytes and B encodes 60 bytes, so B takes 25% less code space here. Neither instruction count nor code size alone determines runtime: CPI, clock frequency and instruction-fetch behavior still matter.",
+      "lab": "appA_isa/python/README.md"
+    },
+    "appC_pipelining": {
+      "concept": "Forwarding shortens some dependency paths; it cannot deliver a value before its producing stage. A flush discards wrong-path work; a bubble reserves a cycle without committing a useful instruction.",
+      "prompt": "A five-stage pipeline retires 40 instructions from an initially empty pipe, with 5 distinct one-cycle stalls and 2 distinct two-cycle flush penalties. What are total cycles and CPI?",
+      "solution": "Ideal fill/drain cost is four cycles. Add the non-overlapping penalties: 40 + 4 + 5 + 4 = 53 cycles. CPI = 53/40 = 1.325; do not add penalties twice if events overlap.",
+      "lab": "appC_pipelining/rv32i_pipeline5/README.md"
+    },
+    "appD_storage": {
+      "concept": "Logical capacity ignores parity or mirroring overhead; resilience depends on the failure model. I/O latency under load can be dominated by queuing rather than a device’s unloaded service time.",
+      "prompt": "What usable capacity does a five-drive single-parity stripe provide if each drive has 2 TB? What happens on a second simultaneous whole-drive failure?",
+      "solution": "One drive-equivalent is parity, so 8 TB is usable before other overhead. A second unavailable drive can make reconstruction impossible, because one parity equation cannot recover two missing blocks in a stripe.",
+      "lab": "appD_storage/raid5_parity/README.md"
+    },
+    "appF_interconnect": {
+      "concept": "Zero-load latency adds per-hop stages and packet serialization. Near saturation, bottleneck links, arbitration and backpressure dominate. Virtual channels change queueing and dependencies but not physical bandwidth.",
+      "prompt": "Use the lab’s unloaded mesh formula 2(h+1)+L−1 cycles for h hops and L flits. Compare 3 hops and 8 flits to 4 hops and 8 flits.",
+      "solution": "The baseline is 2(3+1)+8−1 = 15 cycles; one extra hop gives 17 cycles. Only two cycles change here because the path length changed but packet serialization did not.",
+      "lab": "appF_interconnect/mesh_router/README.md"
+    },
+    "appH_vliw": {
+      "concept": "Compiler scheduling relies on known execution latencies and functional-unit slots. A wider bundle does not guarantee higher IPC: dependencies and limited operation classes constrain scheduling.",
+      "prompt": "A 4-slot machine issues 22 useful operations across 8 executed cycles. What is useful IPC and average slot utilization?",
+      "solution": "Useful IPC = 22/8 = 2.75, and active-slot fraction = 22/(4 × 8) = 68.75%. Report whether empty bundles, pipeline warm-up and stalls are counted in cycles.",
+      "lab": "appH_vliw/vliw4/README.md"
+    },
+    "appJ_arithmetic": {
+      "concept": "Separate representational range from carry/borrow and signed overflow. Long carry chains can be replaced by lookahead, carry select, or carry-save partial reduction depending on the workload.",
+      "prompt": "Add 0x7f and 0x01 in 8 bits. Give the result bits, carry-out and signed overflow.",
+      "solution": "Result bits are 0x80, carry-out is 0 and signed overflow is 1: two nonnegative inputs yielded a negative sign. The exact signed sum 128 is outside [−128, 127].",
+      "lab": "appJ_arithmetic/carry_lookahead_adder/README.md"
+    }
+  }
+}

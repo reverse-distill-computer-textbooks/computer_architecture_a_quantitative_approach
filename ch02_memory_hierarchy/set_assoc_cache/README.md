@@ -43,7 +43,7 @@ stateDiagram-v2
     IDLE --> WRITEBACK: miss, victim valid and dirty
     IDLE --> REFILL: miss, victim clean or invalid
     WRITEBACK --> REFILL: mem_done
-    REFILL --> IDLE: mem_done (line installed; request then hits)
+    REFILL --> IDLE: mem_done (line installed, request then hits)
 ```
 
 * **CPU port.** `req_valid/req_we/req_addr/req_wdata` are held stable until `resp_valid` is high. On a hit

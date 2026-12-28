@@ -8,6 +8,10 @@ write-up (background, design, verification, exercises).
 The goal is a book you can run: change a parameter, rerun the testbench, and watch the quantity the chapter
 talks about -- a CPI, a miss rate, a speedup -- move.
 
+## Quantitative exam prep
+
+Start with [the reader’s exam-prep section](https://reverse-distill-computer-textbooks.github.io/computer_architecture_a_quantitative_approach/#exam-prep). It adds original worked problems for all seven chapters and six represented appendices, with solutions hidden until you ask to see them. The [paired Python and Rust calculators](review/quantitative/README.md) reproduce the worked answers without an HDL simulator. The exam practice also appears at the end of each chapter guide.
+
 ## Quick start
 
 Run `node scripts/serve.mjs` from this checkout and open
@@ -15,8 +19,8 @@ Run `node scripts/serve.mjs` from this checkout and open
 and highlights SystemVerilog and VHDL sources and testbenches in place. Browse by chapter, filter by
 example or filename, and use the related links to move between an example's guide and source files.
 
-For **Show original**, put your local PDFs in the ignored `textbooks/` directory or link it to the
-`learning/textbooks/ComputerArchitecture/` directory in the umbrella checkout. Use the filenames
+For **Show original**, put your own PDFs of the book in the ignored `textbooks/` directory, or link that
+name to the folder holding them. Use the filenames
 in the [PDF catalog](data/textbooks.json). The edition picker lists the files found. The PDF opens at
 the mapped example topic or chapter, and you can change editions without leaving your place in
 the guide. See the [PDF mapping notes](docs/textbook-pdfs.md) for edition and scan details.

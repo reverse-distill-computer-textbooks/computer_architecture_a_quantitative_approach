@@ -1,6 +1,6 @@
 # Local textbook PDF mappings
 
-The [PDF catalog](../data/textbooks.json) identifies the six local PDF printings
+The [PDF catalog](../data/textbooks.json) identifies the seven local PDF printings
 used by the reader. Pages are counted from 1 in the file, including front matter.
 The mappings use chapter and section headings in those files. Use the exact
 filename from the catalog because another scan can have different page numbering.
@@ -13,10 +13,14 @@ filename from the catalog because another scan can have different page numbering
 | 4th (2006) | Contents at PDF page 12 and corresponding chapter and appendix openings. Chapter 2 starts on PDF page 94 (printed p. 65), and Appendix A starts on PDF page 454. |
 | 5th (2011) | Contents at PDF page 12 and headings in the PDF that includes the supplemental appendices. Chapter 2 starts on PDF page 100 (printed p. 71), and Appendix D starts on PDF page 737. |
 | 6th (2017) | Contents at PDF page 13 and the chapter and appendix bookmarks and headings. Chapter 3 starts on PDF page 199 (printed p. 167), and Chapter 7 starts on PDF page 571. |
+| 7th (2027 copyright), Elsevier | Section numbers in `scripts/build_textbook_map.py`, turned into pages through the PDF bookmarks. Appendices D-M are in the same file. |
 
 Mapped examples open a relevant textbook topic, such as Amdahl's Law,
-set-associative caches, or branch prediction. Several examples can share a
-reading, and other examples use their chapter's opening page. A `null` entry
-indicates that the catalog has no corresponding reading in that PDF. The
-[edition guide](editions.md) also covers the seventh edition, which has no PDF
-in the local collection used for these mappings.
+set-associative caches, or branch prediction. In editions 1–6 several examples share a
+reading and others use their chapter's opening page; those page numbers are kept in
+[`data/textbook-pages.json`](../data/textbook-pages.json). A `null` entry
+indicates that the catalog has no corresponding reading in that PDF. After
+changing either source, or adding an example, run
+`uv run scripts/build_textbook_map.py`, which rewrites `data/textbooks.json`.
+The viewer is shared with the other companions; fix it in
+`reverse-distill-computer-textbooks/tools/book-viewer` and reinstall.

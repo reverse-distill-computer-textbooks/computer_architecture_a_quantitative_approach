@@ -17,7 +17,6 @@ const ui = {
   notes: document.querySelector("#notes-pane"),
   location: document.querySelector("#location"),
   article: document.querySelector("#document"),
-  outline: document.querySelector("#outline"),
   tabs: document.querySelector("#languages"),
   original: document.querySelector("#toggle-textbook"),
   copy: document.querySelector("#copy"),
@@ -33,6 +32,8 @@ let openBeforeFilter;
 let readingAnchor = "";
 let lastReadingScroll;
 let pendingReadingScroll;
+let pageSections;
+let exam;
 const narrowLibrary = window.matchMedia("(max-width: 45rem)");
 
 function element(tag, label, className) {
@@ -51,7 +52,8 @@ function readRoute() {
   try {
     const decoded = decodeURIComponent(path || home);
     return {
-      path: decoded === "start" ? home : chapterPaths.get(decoded) ?? decoded,
+      path: decoded === "start" ? home
+        : decoded === "exam-prep" ? "review/quantitative/README.md" : chapterPaths.get(decoded) ?? decoded,
       anchor: decodeURIComponent(anchor || "")
     };
   } catch {
@@ -160,6 +162,8 @@ function drawLibrary(path) {
       link.href = route(entry.path);
       if (active) link.setAttribute("aria-current", "page");
       item.append(link);
+      // The open page's sections sit under its own entry.
+      if (active && entry.path === path && pageSections) item.append(pageSections);
       list.append(item);
     }
     details.append(list);
@@ -167,7 +171,18 @@ function drawLibrary(path) {
   }
   if (!fragment.childElementCount) fragment.append(element("p", readerText.noResults));
   ui.navigation.replaceChildren(fragment);
+  showCurrentInLibrary();
   if (!query) openBeforeFilter = undefined;
+}
+
+// Scrolls only the library, so that the open page and its sections can be seen.
+function showCurrentInLibrary() {
+  const current = ui.navigation.querySelector('a[aria-current="page"]');
+  if (!current) return;
+  const panel = ui.library.getBoundingClientRect(), item = current.getBoundingClientRect();
+  if (item.top < panel.top || item.bottom > panel.top + panel.height / 2) {
+    ui.library.scrollTop += item.top - panel.top - panel.height / 4;
+  }
 }
 
 async function loadText(path) {
@@ -272,12 +287,69 @@ function rewriteLinks(fragment, path) {
   }
 }
 
+// The chapter's worked problem from the exam-prep data, at the end of its guide.
+function examPractice(path) {
+  const [folder, file, ...rest] = path.split("/");
+  const card = file === "README.md" && !rest.length ? exam?.cards[folder] : undefined;
+  if (!card) return [];
+  const paragraph = (label, text) => {
+    const node = element("p");
+    node.append(element("strong", label), ` ${text}`);
+    return node;
+  };
+  const solution = element("details");
+  solution.append(element("summary", readerText.examSolution), element("p", card.solution));
+  const lab = element("a", readerText.examLab);
+  lab.href = route(card.lab);
+  const link = element("p");
+  link.append(lab);
+  return [element("h2", readerText.exam), paragraph(readerText.examReview, card.concept),
+    paragraph(readerText.examProblem, card.prompt), solution, link];
+}
+
+// Mermaid is large, so it is fetched only for a page that has a diagram.
+let mermaidLoad;
+let diagramCount = 0;
+function loadMermaid() {
+  return mermaidLoad ??= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = "assets/vendor/mermaid.min.js";
+    script.onload = () => {
+      window.mermaid.initialize({ startOnLoad: false, securityLevel: "strict", theme: "neutral" });
+      resolve(window.mermaid);
+    };
+    script.onerror = () => {
+      mermaidLoad = undefined;
+      reject(new Error("could not load Mermaid"));
+    };
+    document.head.append(script);
+  });
+}
+
+// Each diagram stays as its source text if it cannot be drawn.
+async function drawDiagrams() {
+  const request = revision;
+  for (const code of ui.article.querySelectorAll("pre > code.language-mermaid")) {
+    try {
+      const mermaid = await loadMermaid();
+      const { svg } = await mermaid.render(`diagram-${++diagramCount}`, code.textContent);
+      if (request !== revision) return;
+      const figure = element("div", null, "diagram");
+      figure.innerHTML = svg;
+      code.parentElement.replaceWith(figure);
+    } catch (error) {
+      console.warn(error);
+    }
+  }
+}
+
 function renderMarkdown(source, path) {
   const template = element("template");
   template.innerHTML = markdown.parse(source);
   const fragment = template.content;
   const ids = new Set([...fragment.querySelectorAll("[id]")].map(node => node.id));
-  const outline = element("ul");
+  const outline = element("ul", null, "page-sections");
+  outline.setAttribute("aria-label", readerText.outline);
   for (const heading of fragment.querySelectorAll("h1, h2, h3, h4, h5, h6")) {
     const label = heading.textContent;
     const base = slug(label) || "section";
@@ -306,9 +378,20 @@ function renderMarkdown(source, path) {
     code.parentElement.tabIndex = 0;
   }
   rewriteLinks(fragment, path);
+  // Appended after rewriting: its links are already reader routes.
+  const practice = examPractice(path);
+  if (practice.length) {
+    const [heading] = practice;
+    heading.id = "exam-practice";
+    const item = element("li");
+    const link = element("a", heading.textContent);
+    link.href = route(path, heading.id);
+    item.append(link);
+    outline.append(item);
+    fragment.append(...practice);
+  }
   ui.article.replaceChildren(fragment);
-  ui.outline.replaceChildren(element("p", readerText.outline), outline);
-  ui.outline.hidden = !outline.childElementCount;
+  pageSections = outline.childElementCount ? outline : undefined;
 }
 
 function renderCode(source, entry) {
@@ -350,11 +433,24 @@ function scrollToAnchor(anchor) {
   if (target) readingScroller().scrollTop += target.getBoundingClientRect().top - readingLine() + 8;
 }
 
+function markSection() {
+  for (const link of pageSections?.querySelectorAll("a") ?? []) {
+    if (link.hash === route(selectedPath, readingAnchor)) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+// The viewer is told which guide is open: a source file reads like its guide.
+function followTextbook() {
+  window.textbook.follow(files.get(selectedPath)?.guide ?? selectedPath ?? "", readingAnchor);
+}
+
 function showReadingSection(anchor) {
   scrollToAnchor(anchor);
   lastReadingScroll = readingScroller().scrollTop;
   readingAnchor = anchor;
-  textbook.follow(selectedPath, readingAnchor, files.get(selectedPath)?.guide);
+  markSection();
+  followTextbook();
 }
 
 function followReadingScroll() {
@@ -369,7 +465,8 @@ function followReadingScroll() {
   }
   if (anchor === readingAnchor) return;
   readingAnchor = anchor;
-  textbook.follow(selectedPath, anchor, files.get(selectedPath)?.guide);
+  markSection();
+  followTextbook();
 }
 
 function scheduleReadingScroll() {
@@ -382,25 +479,34 @@ function scheduleReadingScroll() {
 window.addEventListener("scroll", scheduleReadingScroll, { passive: true });
 ui.notes.addEventListener("scroll", scheduleReadingScroll, { passive: true });
 
-function preserveReadingPosition(changeLayout) {
+// Returns a function that restores the reading position after the layout has changed.
+function holdReadingPosition() {
   followReadingScroll();
   const target = sectionElement(readingAnchor) ?? ui.article;
   const top = target.getBoundingClientRect().top;
   const atStart = readingScroller().scrollTop === 0;
-  changeLayout();
-  const scroller = readingScroller();
-  scroller.scrollTop = atStart ? 0 : scroller.scrollTop + target.getBoundingClientRect().top - top;
-  lastReadingScroll = scroller.scrollTop;
+  return () => {
+    const scroller = readingScroller();
+    scroller.scrollTop = atStart ? 0 : scroller.scrollTop + target.getBoundingClientRect().top - top;
+    lastReadingScroll = scroller.scrollTop;
+  };
 }
 
+function preserveReadingPosition(changeLayout) {
+  const restore = holdReadingPosition();
+  changeLayout();
+  restore();
+}
+
+// The viewer opens and closes itself; note the position before it does and restore it after.
+let restoreReading;
+ui.original.addEventListener("click", () => { restoreReading = holdReadingPosition(); }, true);
 ui.original.addEventListener("click", () => {
-  preserveReadingPosition(() => {
-    const open = !splitViewOpen();
-    if (narrowLibrary.matches) setMenu(false);
-    textbook.setVisible(open);
-    if (open) ui.notes.tabIndex = 0;
-    else ui.notes.removeAttribute("tabindex");
-  });
+  const open = splitViewOpen();
+  if (open && narrowLibrary.matches) setMenu(false);
+  if (open) ui.notes.tabIndex = 0;
+  else ui.notes.removeAttribute("tabindex");
+  restoreReading();
 });
 
 function setMenu(open) {
@@ -412,7 +518,7 @@ function resetDocument() {
   ui.article.replaceChildren();
   ui.article.classList.remove("code-document");
   ui.article.removeAttribute("aria-busy");
-  ui.outline.hidden = true;
+  pageSections = undefined;
   ui.tabs.hidden = true;
   ui.copy.hidden = true;
   ui.copy.textContent = readerText.copy;
@@ -429,7 +535,6 @@ async function showRoute() {
   const request = ++revision;
   const entry = entryFor(path);
   selectedPath = undefined;
-  textbook.follow();
   resetDocument();
   drawLibrary(path);
   if (!entry) {
@@ -437,6 +542,7 @@ async function showRoute() {
     document.title = `${readerText.notFound} · ${siteTitle}`;
     ui.article.append(element("h1", readerText.notFound));
     ui.status.textContent = readerText.chooseFile;
+    followTextbook();
     scrollToAnchor("");
     return;
   }
@@ -468,13 +574,18 @@ async function showRoute() {
       renderCode(source, entry);
     } else {
       renderMarkdown(source, path);
+      // Drawn before scrolling to a section, because diagrams change the heights above it.
+      await drawDiagrams();
+      if (request !== revision) return;
     }
+    drawLibrary(path);
     showReadingSection(anchor);
   } catch {
     if (request !== revision) return;
     selectedPath = undefined;
-    textbook.follow();
     resetDocument();
+    drawLibrary(path);
+    followTextbook();
     ui.status.textContent = readerText.fileError;
   } finally {
     if (request === revision) ui.article.removeAttribute("aria-busy");
@@ -527,10 +638,12 @@ async function start() {
     return;
   }
   try {
-    const [library, labels] = await Promise.all([
+    const [library, labels, practice] = await Promise.all([
       loadText("data/index.json"),
-      loadText("data/reader-ui.json")
+      loadText("data/reader-ui.json"),
+      loadText("data/exam-prep.json")
     ]);
+    exam = JSON.parse(practice);
     readerText = JSON.parse(labels);
     registerFiles(JSON.parse(library));
     ui.menu.querySelector(".show-label").textContent = readerText.showBrowse;
@@ -538,7 +651,7 @@ async function start() {
     setMenu(!narrowLibrary.matches);
     ui.menu.hidden = false;
     narrowLibrary.addEventListener("change", event => preserveReadingPosition(() => setMenu(!event.matches)));
-    textbook.init();
+    window.textbook.init();
     window.addEventListener("hashchange", showRoute);
     await showRoute();
   } catch {

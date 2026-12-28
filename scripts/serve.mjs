@@ -13,7 +13,7 @@ const extensions = new Map([
   ["png", "image/png"], ["jpg", "image/jpeg"], ["jpeg", "image/jpeg"], ["svg", "image/svg+xml"]
 ]);
 const publicPath = /^(?:index\.html|README\.md|LICENSE|Makefile|scripts\/render-index\.mjs|(?:assets|data|docs|review|ch\d{2}_[\w-]+|app[A-Z]_[\w-]+)(?:\/[\w-]+)*\/[\w.-]+\.(?:css|js|mjs|json|md|sv|vhd|txt|csv|py|wasm|ttf|pfb|png|jpe?g|svg))$/;
-const textbookPath = /^textbooks\/[a-zA-Z0-9_-]+\.pdf$/;
+const textbookPath = /^textbooks\/[\w .,&()-]+\.pdf$/;
 
 async function servePDF(request, response, file) {
   const info = await stat(file);

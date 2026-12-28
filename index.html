@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse 75 original hardware examples accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; font-src 'self' blob:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Browse 75 original hardware examples and a quantitative exam-prep layer accompanying editions 1–7 of Hennessy and Patterson’s textbook. Each example includes a guide, two HDL implementations, and self-checking testbenches; check each guide for verification status.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'; font-src 'self' blob:; base-uri 'none'; form-action 'none'">
   <title>Computer Architecture: A Quantitative Approach</title>
   <link rel="stylesheet" href="assets/reader.css">
   <script defer src="assets/vendor/marked.js"></script>
@@ -23,6 +23,7 @@
       <div class="topbar-actions">
         <button class="menu-toggle" type="button" aria-controls="library" aria-expanded="true" hidden><span class="show-label"></span><span class="hide-label"></span></button>
         <button id="toggle-textbook" type="button" aria-controls="textbook" aria-expanded="false" hidden><span class="show-label"></span><span class="hide-label"></span></button>
+        <button id="toggle-browse" type="button" hidden><span class="show-label"></span><span class="hide-label"></span></button>
       </div>
     </header>
     <aside class="library" id="library">
@@ -30,7 +31,7 @@
       <input id="find" type="search" placeholder="Chapters, examples, HDL…" autocomplete="off">
       <nav id="navigation" aria-label="Study library"></nav>
     </aside>
-    <main id="content" tabindex="-1">
+    <main id="content" tabindex="-1" class="layout">
       <div class="notes-pane" id="notes-pane">
         <div class="document-bar">
           <p id="location" class="document-location"></p>
@@ -41,14 +42,13 @@
         <nav id="languages" class="languages" aria-label="Related guide and sources" hidden></nav>
         <div class="reading-layout">
           <article id="document" class="document" aria-label="Selected file"></article>
-          <nav id="outline" class="outline" aria-label="On this page" hidden></nav>
         </div>
         <p id="status" class="status" role="status"></p>
         <a id="reader-fallback" href="README.md" hidden>Open the Markdown guide</a>
         <noscript>
           <h1>Computer Architecture: A Quantitative Approach</h1>
           <p>Browse the companion guides directly or enable JavaScript to use the reader.</p>
-          <ul><li><a href="README.md">Repository guide</a></li><li><a href="docs/editions.md">Edition comparison and topic crosswalk</a></li><li><a href="docs/roadmap.md">Coverage and planned work</a></li><li><a href="ch01_fundamentals/python/README.md">Quantitative fundamentals models</a></li><li><a href="ch04_dlp/python/README.md">Roofline and loop dependence models</a></li><li><a href="ch06_wsc/README.md">Warehouse-scale models</a></li><li><a href="appA_isa/python/README.md">ISA class traffic models</a></li><li><a href="appD_storage/python/README.md">I/O queueing and reliability models</a></li><li><a href="LICENSE">Repository license</a></li><li><a href="ch01_fundamentals/README.md">Chapter 1 · Fundamentals of Quantitative Design and Analysis</a></li><li><a href="ch02_memory_hierarchy/README.md">Chapter 2 · Memory Hierarchy Design (with Appendix B)</a></li><li><a href="ch03_ilp/README.md">Chapter 3 · Instruction-Level Parallelism and Its Exploitation</a></li><li><a href="ch04_dlp/README.md">Chapter 4 · Data-Level Parallelism in Vector, SIMD and GPU Architectures</a></li><li><a href="ch05_tlp/README.md">Chapter 5 · Thread-Level Parallelism</a></li><li><a href="ch06_wsc/README.md">Chapter 6 · Warehouse-Scale Computers</a></li><li><a href="ch07_dsa/README.md">Chapter 7 · Domain-Specific Architectures</a></li><li><a href="appA_isa/README.md">Appendix A · Instruction-Set Principles</a></li><li><a href="appC_pipelining/README.md">Appendix C · Pipelining: Basic and Intermediate Concepts</a></li><li><a href="appD_storage/README.md">Appendix D · Storage Systems</a></li><li><a href="appE_embedded/README.md">Appendix E · Embedded Systems and DSPs</a></li><li><a href="appF_interconnect/README.md">Appendix F · Interconnection Networks</a></li><li><a href="appH_vliw/README.md">Appendix H · Hardware and Software for VLIW and EPIC</a></li><li><a href="appJ_arithmetic/README.md">Appendix J · Computer Arithmetic</a></li></ul>
+          <ul><li><a href="README.md">Repository guide</a></li><li><a href="review/quantitative/README.md">Quantitative exam prep</a></li><li><a href="docs/editions.md">Edition comparison and topic crosswalk</a></li><li><a href="docs/roadmap.md">Coverage and planned work</a></li><li><a href="ch01_fundamentals/python/README.md">Quantitative fundamentals models</a></li><li><a href="ch04_dlp/python/README.md">Roofline and loop dependence models</a></li><li><a href="ch06_wsc/README.md">Warehouse-scale models</a></li><li><a href="appA_isa/python/README.md">ISA class traffic models</a></li><li><a href="appD_storage/python/README.md">I/O queueing and reliability models</a></li><li><a href="LICENSE">Repository license</a></li><li><a href="ch01_fundamentals/README.md">Chapter 1 · Fundamentals of Quantitative Design and Analysis</a></li><li><a href="ch02_memory_hierarchy/README.md">Chapter 2 · Memory Hierarchy Design (with Appendix B)</a></li><li><a href="ch03_ilp/README.md">Chapter 3 · Instruction-Level Parallelism and Its Exploitation</a></li><li><a href="ch04_dlp/README.md">Chapter 4 · Data-Level Parallelism in Vector, SIMD and GPU Architectures</a></li><li><a href="ch05_tlp/README.md">Chapter 5 · Thread-Level Parallelism</a></li><li><a href="ch06_wsc/README.md">Chapter 6 · Warehouse-Scale Computers</a></li><li><a href="ch07_dsa/README.md">Chapter 7 · Domain-Specific Architectures</a></li><li><a href="appA_isa/README.md">Appendix A · Instruction-Set Principles</a></li><li><a href="appC_pipelining/README.md">Appendix C · Pipelining: Basic and Intermediate Concepts</a></li><li><a href="appD_storage/README.md">Appendix D · Storage Systems</a></li><li><a href="appE_embedded/README.md">Appendix E · Embedded Systems and DSPs</a></li><li><a href="appF_interconnect/README.md">Appendix F · Interconnection Networks</a></li><li><a href="appH_vliw/README.md">Appendix H · Hardware and Software for VLIW and EPIC</a></li><li><a href="appJ_arithmetic/README.md">Appendix J · Computer Arithmetic</a></li></ul>
         </noscript>
       </div>
       <section id="textbook" class="textbook" hidden>

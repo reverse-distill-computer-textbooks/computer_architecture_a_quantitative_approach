@@ -1,90 +1,1086 @@
 {
-  "ui": {
-    "viewer": "Original textbook",
-    "edition": "Edition",
-    "previous": "Previous",
-    "next": "Next",
-    "show": "Show original",
-    "hide": "Hide original",
-    "page": "PDF page {page} of {total}",
-    "pageCounter": "{page} / {total}",
-    "loading": "Loading textbook page…",
-    "failed": "Could not display this textbook page.",
-    "unmapped": "This edition has no mapped textbook page for this section."
+ "ui": {
+  "viewer": "Original textbook",
+  "edition": "Edition",
+  "previous": "Previous",
+  "next": "Next",
+  "show": "Show original",
+  "hide": "Hide original",
+  "showBrowse": "Show browse",
+  "hideBrowse": "Hide browse",
+  "loading": "Loading textbook…",
+  "failed": "Could not display this textbook page.",
+  "unmapped": "This edition has no matching section."
+ },
+ "editions": [
+  {
+   "label": "1st edition · 1990",
+   "file": "CA_1st_ed_1990_ENGLISH_lccn_1558800698.pdf",
+   "type": "pdf"
   },
-  "editions": [
-    {"label": "1st edition · 1990", "file": "CA_1st_ed_1990_ENGLISH_lccn_1558800698.pdf", "contents": 7},
-    {"label": "2nd edition · 1996", "file": "CA_2nd_ed_1996_1233p.pdf", "contents": 2},
-    {"label": "3rd edition · 2002", "file": "CA_3rd_ed_2002_v2_1142p.pdf", "contents": 3},
-    {"label": "4th edition · 2006", "file": "CA_ed4_22_d2a55b3a.pdf", "contents": 12},
-    {"label": "5th edition · 2011", "file": "CA_ed5_06_0e554933.pdf", "contents": 12},
-    {"label": "6th edition · 2017", "file": "CA_ed6_15_f3f6767b.pdf", "contents": 13}
-  ],
-  "aliases": {
-    "ch02_memory_hierarchy/cache_3c_policies/README.md": "ch02_memory_hierarchy/set_assoc_cache/README.md",
-    "ch02_memory_hierarchy/stream_buffer/README.md": "ch02_memory_hierarchy/victim_cache/README.md",
-    "ch02_memory_hierarchy/way_predict_vipt/README.md": "ch02_memory_hierarchy/victim_cache/README.md",
-    "ch02_memory_hierarchy/stride_prefetcher/README.md": "ch02_memory_hierarchy/victim_cache/README.md",
-    "ch02_memory_hierarchy/nonblocking_cache/README.md": "ch02_memory_hierarchy/victim_cache/README.md",
-    "ch02_memory_hierarchy/nb_set_assoc_cache/README.md": "ch02_memory_hierarchy/victim_cache/README.md",
-    "ch02_memory_hierarchy/writeback_nbcache/README.md": "ch02_memory_hierarchy/victim_cache/README.md",
-    "ch02_memory_hierarchy/nested_pt_walker/README.md": "ch02_memory_hierarchy/tlb_walker/README.md",
-    "ch03_ilp/tournament_btb_ras/README.md": "ch03_ilp/branch_predictor/README.md",
-    "ch03_ilp/tomasulo_lsq/README.md": "ch03_ilp/scoreboard/README.md",
-    "ch03_ilp/tomasulo_spec/README.md": "ch03_ilp/tomasulo_rob/README.md",
-    "ch03_ilp/tomasulo_mem_spec_replay/README.md": "ch03_ilp/tomasulo_rob/README.md",
-    "ch03_ilp/prf_rename_ooo/README.md": "ch03_ilp/tomasulo_rob/README.md",
-    "ch04_dlp/vector_chaining/README.md": "ch04_dlp/vector_lanes/README.md",
-    "ch04_dlp/vector_bank_gather_strip/README.md": "ch04_dlp/vector_lanes/README.md",
-    "ch04_dlp/simd_pack_shuffle/README.md": "ch04_dlp/simd_alu/README.md",
-    "ch04_dlp/simt_coalesce_bankconflict/README.md": "ch04_dlp/simt_core/README.md",
-    "ch05_tlp/moesi_false_sharing/README.md": "ch05_tlp/mesi_snoopy/README.md",
-    "ch05_tlp/split_bus_transient_msi/README.md": "ch05_tlp/mesi_snoopy/README.md",
-    "ch05_tlp/directory_limited_evict/README.md": "ch05_tlp/directory_msi/README.md",
-    "ch05_tlp/mcs_combining_barrier/README.md": "ch05_tlp/spinlock_atomic/README.md",
-    "ch05_tlp/llsc_backoff_barrier/README.md": "ch05_tlp/spinlock_atomic/README.md",
-    "ch07_dsa/systolic_os_act_quant/README.md": "ch07_dsa/systolic_array/README.md",
-    "appF_interconnect/omega_fat_tree_islip/README.md": "appF_interconnect/rr_crossbar/README.md"
+  {
+   "label": "2nd edition · 1996",
+   "file": "CA_2nd_ed_1996_1233p.pdf",
+   "type": "pdf"
   },
-  "sections": {
-    "ch01_fundamentals/README.md": {"": [17, 3, 2, 30, 30, 33], "examples": [20, 44, 42, 66, 73, 80]},
-    "ch02_memory_hierarchy/README.md": {"": [217, 388, 386, 316, 100, 109]},
-    "ch03_ilp/README.md": {"": [141, 170, 168, 94, 176, 199]},
-    "ch04_dlp/README.md": {"": [191, 1090, 999, null, 290, 313]},
-    "ch05_tlp/README.md": {"": [302, 530, 528, 224, 372, 399]},
-    "ch06_wsc/README.md": {"": [null, null, null, null, 460, 497]},
-    "ch07_dsa/README.md": {"": [null, null, null, null, null, 571]},
-    "appA_isa/README.md": {"": [60, 90, 88, 532, 524, 651]},
-    "appC_pipelining/README.md": {"": [141, 900, null, 454, 648, 775]},
-    "appD_storage/README.md": {"": [265, 684, 682, 386, 737, 854]},
-    "appE_embedded/README.md": {"": [null, null, null, null, 805, 922]},
-    "appF_interconnect/README.md": {"": [null, 796, 794, null, 832, 949]},
-    "appH_vliw/README.md": {"": [null, 305, 316, 143, 985, 1103]},
-    "appJ_arithmetic/README.md": {"": [314, 1145, 1054, null, 1077, 1196]},
-    "ch01_fundamentals/amdahl_speedup/README.md": {"": [20, 42, 42, 67, 75, 81]},
-    "ch01_fundamentals/cpi_power_counters/README.md": {"": [34, 44, 27, 57, 73, 80]},
-    "ch02_memory_hierarchy/set_assoc_cache/README.md": {"": [220, 399, 404, 594, 595, 721]},
-    "ch02_memory_hierarchy/victim_cache/README.md": {"": [248, 415, 404, 322, 107, 126]},
-    "ch02_memory_hierarchy/dram_controller/README.md": {"": [228, 453, 456, 339, 125, 116]},
-    "ch02_memory_hierarchy/tlb_walker/README.md": {"": [232, 464, 462, 344, 134, 150]},
-    "ch03_ilp/branch_predictor/README.md": {"": [170, 198, 195, 109, 191, 214]},
-    "ch03_ilp/tage_predictor/README.md": {"": [null, null, null, null, null, null]},
-    "ch03_ilp/scoreboard/README.md": {"": [161, 181, 179, 118, 196, 223]},
-    "ch03_ilp/tomasulo_rob/README.md": {"": [null, 184, 226, 133, 226, 240]},
-    "ch03_ilp/superscalar_dual_issue/README.md": {"": [173, 218, 216, 143, 221, 250]},
-    "ch04_dlp/vector_lanes/README.md": {"": [192, 1090, 1004, null, 293, 315]},
-    "ch04_dlp/simd_alu/README.md": {"": [null, null, null, null, 311, 336]},
-    "ch04_dlp/simt_core/README.md": {"": [null, null, null, null, 318, 345]},
-    "ch05_tlp/mesi_snoopy/README.md": {"": [null, 555, 1131, 241, 387, 412]},
-    "ch05_tlp/directory_msi/README.md": {"": [null, 626, 581, 259, 407, 438]},
-    "ch05_tlp/spinlock_atomic/README.md": {"": [null, null, 599, 266, 415, 444]},
-    "ch06_wsc/clos_ocs_fabric/README.md": {"": [null, null, null, null, 460, 509]},
-    "ch07_dsa/systolic_array/README.md": {"": [null, null, null, null, null, 589]},
-    "appA_isa/rvc_compressed_decoder/README.md": {"": [null, null, null, null, null, 1272]},
-    "appC_pipelining/multicycle_microcode_baseline/README.md": {"": [115, null, null, null, null, 775]},
-    "appC_pipelining/r4000_superpipeline8/README.md": {"": [null, null, null, 509, null, 829]},
-    "appC_pipelining/rv32i_precise_exceptions/README.md": {"": [155, null, null, 490, null, 811]},
-    "appE_embedded/dsp_qmac_circular_zoloop/README.md": {"": [null, null, null, null, 805, 926]},
-    "appF_interconnect/rr_crossbar/README.md": {"": [null, 796, 824, null, 876, 992]}
+  {
+   "label": "3rd edition · 2002",
+   "file": "CA_3rd_ed_2002_v2_1142p.pdf",
+   "type": "pdf"
+  },
+  {
+   "label": "4th edition · 2006",
+   "file": "CA_ed4_22_d2a55b3a.pdf",
+   "type": "pdf"
+  },
+  {
+   "label": "5th edition · 2011",
+   "file": "CA_ed5_06_0e554933.pdf",
+   "type": "pdf"
+  },
+  {
+   "label": "6th edition · 2017",
+   "file": "CA_ed6_15_f3f6767b.pdf",
+   "type": "pdf"
+  },
+  {
+   "label": "7th edition · 2027",
+   "file": "Hennessy J. L., Patterson D. A., Kozyrakis C. - Computer Architecture, 7th Edition - 2027.pdf",
+   "type": "pdf"
   }
+ ],
+ "sections": {
+  "ch01_fundamentals/README.md": {
+   "": [
+    17,
+    3,
+    2,
+    30,
+    30,
+    33,
+    18
+   ],
+   "examples": [
+    20,
+    44,
+    42,
+    66,
+    73,
+    80,
+    74
+   ]
+  },
+  "ch02_memory_hierarchy/README.md": {
+   "": [
+    217,
+    388,
+    386,
+    316,
+    100,
+    109,
+    110
+   ]
+  },
+  "ch03_ilp/README.md": {
+   "": [
+    141,
+    170,
+    168,
+    94,
+    176,
+    199,
+    192
+   ]
+  },
+  "ch04_dlp/README.md": {
+   "": [
+    191,
+    1090,
+    999,
+    null,
+    290,
+    313,
+    304
+   ]
+  },
+  "ch05_tlp/README.md": {
+   "": [
+    302,
+    530,
+    528,
+    224,
+    372,
+    399,
+    396
+   ]
+  },
+  "ch06_wsc/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    460,
+    497,
+    486
+   ]
+  },
+  "ch07_dsa/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    571,
+    602
+   ]
+  },
+  "appA_isa/README.md": {
+   "": [
+    60,
+    90,
+    88,
+    532,
+    524,
+    651,
+    668
+   ]
+  },
+  "appC_pipelining/README.md": {
+   "": [
+    141,
+    900,
+    null,
+    454,
+    648,
+    775,
+    794
+   ]
+  },
+  "appD_storage/README.md": {
+   "": [
+    265,
+    684,
+    682,
+    386,
+    737,
+    854,
+    874
+   ]
+  },
+  "appE_embedded/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    805,
+    922,
+    944
+   ]
+  },
+  "appF_interconnect/README.md": {
+   "": [
+    null,
+    796,
+    794,
+    null,
+    832,
+    949,
+    972
+   ]
+  },
+  "appH_vliw/README.md": {
+   "": [
+    null,
+    305,
+    316,
+    143,
+    985,
+    1103,
+    1130
+   ]
+  },
+  "appJ_arithmetic/README.md": {
+   "": [
+    314,
+    1145,
+    1054,
+    null,
+    1077,
+    1196,
+    1224
+   ]
+  },
+  "appA_isa/python/README.md": {
+   "": [
+    60,
+    90,
+    88,
+    532,
+    524,
+    651,
+    682
+   ]
+  },
+  "appA_isa/rvc_compressed_decoder/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    1272,
+    688
+   ]
+  },
+  "appC_pipelining/mips_pipeline5/README.md": {
+   "": [
+    141,
+    900,
+    null,
+    454,
+    648,
+    775,
+    820
+   ]
+  },
+  "appC_pipelining/multicycle_microcode_baseline/README.md": {
+   "": [
+    115,
+    null,
+    null,
+    null,
+    null,
+    775,
+    820
+   ]
+  },
+  "appC_pipelining/r4000_superpipeline8/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    509,
+    null,
+    829,
+    849
+   ]
+  },
+  "appC_pipelining/rv32i_pipeline5/README.md": {
+   "": [
+    141,
+    900,
+    null,
+    454,
+    648,
+    775,
+    820
+   ]
+  },
+  "appC_pipelining/rv32i_precise_exceptions/README.md": {
+   "": [
+    155,
+    null,
+    null,
+    490,
+    null,
+    811,
+    832
+   ]
+  },
+  "appD_storage/dma_split_bus_coherence/README.md": {
+   "": [
+    265,
+    684,
+    682,
+    386,
+    737,
+    854,
+    156
+   ]
+  },
+  "appD_storage/hamming_secded/README.md": {
+   "": [
+    265,
+    684,
+    682,
+    386,
+    737,
+    854,
+    883
+   ]
+  },
+  "appD_storage/python/README.md": {
+   "": [
+    265,
+    684,
+    682,
+    386,
+    737,
+    854,
+    896
+   ]
+  },
+  "appD_storage/raid5_parity/README.md": {
+   "": [
+    265,
+    684,
+    682,
+    386,
+    737,
+    854,
+    875
+   ]
+  },
+  "appD_storage/raid6_p_q_chipkill/README.md": {
+   "": [
+    265,
+    684,
+    682,
+    386,
+    737,
+    854,
+    875
+   ]
+  },
+  "appE_embedded/dsp_qmac_circular_zoloop/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    805,
+    926,
+    948
+   ]
+  },
+  "appF_interconnect/mesh_router/README.md": {
+   "": [
+    null,
+    796,
+    794,
+    null,
+    832,
+    949,
+    1028
+   ]
+  },
+  "appF_interconnect/omega_fat_tree_islip/README.md": {
+   "": [
+    null,
+    796,
+    824,
+    null,
+    876,
+    992,
+    1001
+   ]
+  },
+  "appF_interconnect/rr_crossbar/README.md": {
+   "": [
+    null,
+    796,
+    824,
+    null,
+    876,
+    992,
+    1028
+   ]
+  },
+  "appF_interconnect/torus_dateline/README.md": {
+   "": [
+    null,
+    796,
+    794,
+    null,
+    832,
+    949,
+    1016
+   ]
+  },
+  "appF_interconnect/vc_router/README.md": {
+   "": [
+    null,
+    796,
+    794,
+    null,
+    832,
+    949,
+    1028
+   ]
+  },
+  "appF_interconnect/west_first_adaptive_spec_vc/README.md": {
+   "": [
+    null,
+    796,
+    794,
+    null,
+    832,
+    949,
+    1016
+   ]
+  },
+  "appH_vliw/vliw4/README.md": {
+   "": [
+    null,
+    305,
+    316,
+    143,
+    985,
+    1103,
+    257
+   ]
+  },
+  "appH_vliw/vliw4_swpipe_pred_alat/README.md": {
+   "": [
+    null,
+    305,
+    316,
+    143,
+    985,
+    1103,
+    1141
+   ]
+  },
+  "appJ_arithmetic/booth_multiplier/README.md": {
+   "": [
+    314,
+    1145,
+    1054,
+    null,
+    1077,
+    1196,
+    1268
+   ]
+  },
+  "appJ_arithmetic/carry_lookahead_adder/README.md": {
+   "": [
+    314,
+    1145,
+    1054,
+    null,
+    1077,
+    1196,
+    1261
+   ]
+  },
+  "appJ_arithmetic/csa_wallace_skip_select/README.md": {
+   "": [
+    314,
+    1145,
+    1054,
+    null,
+    1077,
+    1196,
+    1268
+   ]
+  },
+  "appJ_arithmetic/ieee754_fpu_fma_bf16/README.md": {
+   "": [
+    314,
+    1145,
+    1054,
+    null,
+    1077,
+    1196,
+    1245
+   ]
+  },
+  "appJ_arithmetic/restoring_divider/README.md": {
+   "": [
+    314,
+    1145,
+    1054,
+    null,
+    1077,
+    1196,
+    1225
+   ]
+  },
+  "appJ_arithmetic/srt4_divider_fdiv/README.md": {
+   "": [
+    314,
+    1145,
+    1054,
+    null,
+    1077,
+    1196,
+    1268
+   ]
+  },
+  "ch01_fundamentals/amdahl_speedup/README.md": {
+   "": [
+    20,
+    42,
+    42,
+    67,
+    75,
+    81,
+    74
+   ]
+  },
+  "ch01_fundamentals/cpi_power_counters/README.md": {
+   "": [
+    34,
+    44,
+    27,
+    57,
+    73,
+    80,
+    41
+   ]
+  },
+  "ch01_fundamentals/python/README.md": {
+   "": [
+    17,
+    3,
+    2,
+    30,
+    30,
+    33,
+    49
+   ]
+  },
+  "ch02_memory_hierarchy/alloy_dram_cache/README.md": {
+   "": [
+    217,
+    388,
+    386,
+    316,
+    100,
+    109,
+    128
+   ]
+  },
+  "ch02_memory_hierarchy/cache_3c_policies/README.md": {
+   "": [
+    220,
+    399,
+    404,
+    594,
+    595,
+    721,
+    745
+   ]
+  },
+  "ch02_memory_hierarchy/dram_controller/README.md": {
+   "": [
+    228,
+    453,
+    456,
+    339,
+    125,
+    116,
+    118
+   ]
+  },
+  "ch02_memory_hierarchy/nb_set_assoc_cache/README.md": {
+   "": [
+    248,
+    415,
+    404,
+    322,
+    107,
+    126,
+    128
+   ]
+  },
+  "ch02_memory_hierarchy/nested_pt_walker/README.md": {
+   "": [
+    232,
+    464,
+    462,
+    344,
+    134,
+    150,
+    152
+   ]
+  },
+  "ch02_memory_hierarchy/nonblocking_cache/README.md": {
+   "": [
+    248,
+    415,
+    404,
+    322,
+    107,
+    126,
+    128
+   ]
+  },
+  "ch02_memory_hierarchy/prime_probe_qos/README.md": {
+   "": [
+    217,
+    388,
+    386,
+    316,
+    100,
+    109,
+    270
+   ]
+  },
+  "ch02_memory_hierarchy/set_assoc_cache/README.md": {
+   "": [
+    220,
+    399,
+    404,
+    594,
+    595,
+    721,
+    725
+   ]
+  },
+  "ch02_memory_hierarchy/stream_buffer/README.md": {
+   "": [
+    248,
+    415,
+    404,
+    322,
+    107,
+    126,
+    128
+   ]
+  },
+  "ch02_memory_hierarchy/stride_prefetcher/README.md": {
+   "": [
+    248,
+    415,
+    404,
+    322,
+    107,
+    126,
+    128
+   ]
+  },
+  "ch02_memory_hierarchy/tlb_walker/README.md": {
+   "": [
+    232,
+    464,
+    462,
+    344,
+    134,
+    150,
+    764
+   ]
+  },
+  "ch02_memory_hierarchy/victim_cache/README.md": {
+   "": [
+    248,
+    415,
+    404,
+    322,
+    107,
+    126,
+    128
+   ]
+  },
+  "ch02_memory_hierarchy/way_predict_vipt/README.md": {
+   "": [
+    248,
+    415,
+    404,
+    322,
+    107,
+    126,
+    128
+   ]
+  },
+  "ch02_memory_hierarchy/writeback_nbcache/README.md": {
+   "": [
+    248,
+    415,
+    404,
+    322,
+    107,
+    126,
+    128
+   ]
+  },
+  "ch03_ilp/branch_predictor/README.md": {
+   "": [
+    170,
+    198,
+    195,
+    109,
+    191,
+    214,
+    215
+   ]
+  },
+  "ch03_ilp/prf_rename_ooo/README.md": {
+   "": [
+    null,
+    184,
+    226,
+    133,
+    226,
+    240,
+    232
+   ]
+  },
+  "ch03_ilp/scoreboard/README.md": {
+   "": [
+    161,
+    181,
+    179,
+    118,
+    196,
+    223,
+    859
+   ]
+  },
+  "ch03_ilp/smt_multithread_core/README.md": {
+   "": [
+    141,
+    170,
+    168,
+    94,
+    176,
+    199,
+    263
+   ]
+  },
+  "ch03_ilp/spectre_transient_demo/README.md": {
+   "": [
+    141,
+    170,
+    168,
+    94,
+    176,
+    199,
+    270
+   ]
+  },
+  "ch03_ilp/superscalar_dual_issue/README.md": {
+   "": [
+    173,
+    218,
+    216,
+    143,
+    221,
+    250,
+    257
+   ]
+  },
+  "ch03_ilp/tage_predictor/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    215
+   ]
+  },
+  "ch03_ilp/tomasulo_lsq/README.md": {
+   "": [
+    161,
+    181,
+    179,
+    118,
+    196,
+    223,
+    247
+   ]
+  },
+  "ch03_ilp/tomasulo_mem_spec_replay/README.md": {
+   "": [
+    null,
+    184,
+    226,
+    133,
+    226,
+    240,
+    247
+   ]
+  },
+  "ch03_ilp/tomasulo_rob/README.md": {
+   "": [
+    null,
+    184,
+    226,
+    133,
+    226,
+    240,
+    238
+   ]
+  },
+  "ch03_ilp/tomasulo_spec/README.md": {
+   "": [
+    null,
+    184,
+    226,
+    133,
+    226,
+    240,
+    251
+   ]
+  },
+  "ch03_ilp/tournament_btb_ras/README.md": {
+   "": [
+    170,
+    198,
+    195,
+    109,
+    191,
+    214,
+    215
+   ]
+  },
+  "ch04_dlp/python/README.md": {
+   "": [
+    191,
+    1090,
+    999,
+    null,
+    290,
+    313,
+    364
+   ]
+  },
+  "ch04_dlp/simd_alu/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    311,
+    336,
+    326
+   ]
+  },
+  "ch04_dlp/simd_pack_shuffle/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    311,
+    336,
+    326
+   ]
+  },
+  "ch04_dlp/simt_coalesce_bankconflict/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    318,
+    345,
+    335
+   ]
+  },
+  "ch04_dlp/simt_core/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    318,
+    345,
+    335
+   ]
+  },
+  "ch04_dlp/vector_bank_gather_strip/README.md": {
+   "": [
+    192,
+    1090,
+    1004,
+    null,
+    293,
+    315,
+    306
+   ]
+  },
+  "ch04_dlp/vector_chaining/README.md": {
+   "": [
+    192,
+    1090,
+    1004,
+    null,
+    293,
+    315,
+    306
+   ]
+  },
+  "ch04_dlp/vector_lanes/README.md": {
+   "": [
+    192,
+    1090,
+    1004,
+    null,
+    293,
+    315,
+    306
+   ]
+  },
+  "ch05_tlp/consistency_litmus_tsosb/README.md": {
+   "": [
+    302,
+    530,
+    528,
+    224,
+    372,
+    399,
+    445
+   ]
+  },
+  "ch05_tlp/directory_limited_evict/README.md": {
+   "": [
+    null,
+    626,
+    581,
+    259,
+    407,
+    438,
+    427
+   ]
+  },
+  "ch05_tlp/directory_msi/README.md": {
+   "": [
+    null,
+    626,
+    581,
+    259,
+    407,
+    438,
+    427
+   ]
+  },
+  "ch05_tlp/llsc_backoff_barrier/README.md": {
+   "": [
+    null,
+    null,
+    599,
+    266,
+    415,
+    444,
+    440
+   ]
+  },
+  "ch05_tlp/mcs_combining_barrier/README.md": {
+   "": [
+    null,
+    null,
+    599,
+    266,
+    415,
+    444,
+    1187
+   ]
+  },
+  "ch05_tlp/mesi_snoopy/README.md": {
+   "": [
+    null,
+    555,
+    1131,
+    241,
+    387,
+    412,
+    409
+   ]
+  },
+  "ch05_tlp/moesi_false_sharing/README.md": {
+   "": [
+    null,
+    555,
+    1131,
+    241,
+    387,
+    412,
+    409
+   ]
+  },
+  "ch05_tlp/spinlock_atomic/README.md": {
+   "": [
+    null,
+    null,
+    599,
+    266,
+    415,
+    444,
+    440
+   ]
+  },
+  "ch05_tlp/split_bus_transient_msi/README.md": {
+   "": [
+    null,
+    555,
+    1131,
+    241,
+    387,
+    412,
+    1209
+   ]
+  },
+  "ch06_wsc/clos_ocs_fabric/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    460,
+    509,
+    513
+   ]
+  },
+  "ch07_dsa/conv2d_linebuffer/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    571,
+    607
+   ]
+  },
+  "ch07_dsa/stencil_halo_2d/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    571,
+    607
+   ]
+  },
+  "ch07_dsa/systolic_array/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    589,
+    619
+   ]
+  },
+  "ch07_dsa/systolic_os_act_quant/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    589,
+    619
+   ]
+  },
+  "ch07_dsa/tensor_core_sparse24_fp8/README.md": {
+   "": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    571,
+    626
+   ]
+  }
+ }
 }

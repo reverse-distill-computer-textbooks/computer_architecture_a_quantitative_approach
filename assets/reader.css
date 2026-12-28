@@ -120,6 +120,12 @@ button, input { font: inherit; }
   box-shadow: inset 3px 0 #6cdbc2;
 }
 .library nav p { margin: .75rem .45rem; font-size: .85rem; }
+.library .page-sections { margin: .15rem 0 .35rem .9rem; border-left: 1px solid #3b5666; }
+.library nav .page-sections a { padding: .28rem .5rem .28rem .65rem; font-size: .79rem; color: #b7cbd5; }
+.library nav .page-sections .subheading a { padding-left: 1.35rem; }
+.library nav .page-sections a[aria-current="location"] { color: #b3f4df; box-shadow: inset 2px 0 #6cdbc2; }
+/* The shared viewer expects this button; the reader has its own Browse toggle. */
+#toggle-browse { display: none !important; }
 
 main { min-width: 0; min-height: calc(100dvh - var(--header-height)); padding: 2.2rem clamp(1.15rem, 4vw, 4.5rem); }
 .document-bar, .reading-layout, .languages {
@@ -180,7 +186,6 @@ main { min-width: 0; min-height: calc(100dvh - var(--header-height)); padding: 2
 .languages a:hover { background: #e5eee7; }
 .languages a[aria-current="page"] { background: #d6eadf; border-color: #397e6c; color: #124d41; }
 .reading-layout { display: grid; grid-template-columns: minmax(0, 1fr); }
-.reading-layout:has(.outline:not([hidden])) { grid-template-columns: minmax(0, 1fr) minmax(9rem, 12rem); gap: clamp(1.3rem, 3vw, 3rem); }
 .document {
   min-width: 0;
   max-width: 60rem;
@@ -199,6 +204,8 @@ main { min-width: 0; min-height: calc(100dvh - var(--header-height)); padding: 2
 .document ol, .document ul { padding-left: 1.6rem; }
 .document hr { border: 0; border-top: 1px solid var(--line); }
 .document img { max-width: 100%; height: auto; }
+.document .diagram { margin: 1.2em 0; overflow-x: auto; text-align: center; }
+.document .diagram svg { max-width: 100%; height: auto; }
 .document blockquote { border-left: 3px solid #65a18f; padding: .2rem 1rem; background: #e9efe7; }
 .document blockquote > :last-child { margin-bottom: .4em; }
 .document table { width: 100%; border-collapse: collapse; font-size: .9rem; }
@@ -210,23 +217,6 @@ main { min-width: 0; min-height: calc(100dvh - var(--header-height)); padding: 2
 .document tr:last-child td { border-bottom: 0; }
 .document code { font-family: Consolas, "Courier New", monospace; }
 .document :not(pre) > code { padding: .08em .28em; border-radius: .23em; background: #e7ede7; color: #17473e; font-size: .91em; }
-.outline {
-  position: sticky;
-  align-self: start;
-  top: calc(var(--header-height) + 1.4rem);
-  max-height: calc(100dvh - var(--header-height) - 2rem);
-  overflow: auto;
-  margin-top: 1.6rem;
-  border-left: 1px solid var(--line);
-  padding: .1rem 0 .2rem .9rem;
-  font-size: .81rem;
-}
-.outline p { margin: 0 0 .65rem; font-weight: 700; }
-.outline ul { list-style: none; margin: 0; padding: 0; }
-.outline li { margin-block: .48rem; }
-.outline .subheading { margin-left: .72rem; }
-.outline a { text-decoration: none; color: var(--quiet); }
-.outline a:hover { text-decoration: underline; color: var(--accent); }
 .status { width: min(100%, 77rem); margin: .3rem auto; color: var(--quiet); font-size: .89rem; }
 .status:empty { display: none; }
 
@@ -249,7 +239,6 @@ main { min-width: 0; min-height: calc(100dvh - var(--header-height)); padding: 2
   padding: 1.15rem clamp(.8rem, 2.4vw, 2.8rem);
 }
 .workspace:has(.textbook:not([hidden])) .notes-pane:focus-visible { outline-offset: -3px; }
-.workspace:has(.textbook:not([hidden])) .outline { top: 1.15rem; }
 .workspace:has(.textbook:not([hidden])) .document table { min-width: 24rem; }
 .textbook {
   display: grid;
@@ -322,10 +311,6 @@ main { min-width: 0; min-height: calc(100dvh - var(--header-height)); padding: 2
 .token.function, .token.class-name { color: #8be3d5; }
 .token.operator, .token.punctuation { color: #a8ccdf; }
 
-@media (max-width: 66rem) {
-  .reading-layout:has(.outline:not([hidden])) { grid-template-columns: minmax(0, 1fr); }
-  .outline { display: none; }
-}
 @media (max-width: 45rem) {
   .workspace { display: block; }
   .topbar { padding-inline: .95rem; gap: .8rem; }
